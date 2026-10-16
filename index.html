@@ -1417,27 +1417,14 @@
 
     <div class="wrap">
       <div class="work-head">
-        <p class="section-label" id="portfolio-heading">More Work &middot; Browse By Focus Area</p>
-        <div class="work-filter">
-          <div class="filter-select" id="filterSelect">
-            <button type="button" class="filter-trigger" id="filterTrigger"
-                    aria-haspopup="true" aria-expanded="false" aria-controls="filterMenu">
-              <span id="filterTriggerLabel">Filter Results</span>
-              <svg class="filter-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2.5 4.5L6 8l3.5-3.5"></path>
-              </svg>
-            </button>
-            <ul class="filter-menu" id="filterMenu" aria-label="Filter work by tag" hidden></ul>
-          </div>
-          <div class="filter-chips" id="filterChips" role="status" aria-live="polite"></div>
-        </div>
+        <p class="section-label" id="portfolio-heading">More Work</p>
       </div>
 
       <div class="work-list" id="workList">
         <a class="work-row" href="https://medium.com/@Wishnoff/what-you-should-know-before-using-clickbench-81113f71c9d0" target="_blank" rel="noopener">
           <span class="work-row-tag"><span class="stamp stamp-competitive">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
-              Competitive Positioning
+              Positioning
             </span></span>
           <span class="work-row-main">
             <span class="work-row-title">Turning a competitor's benchmark into 1,000s of prospects</span>
@@ -1449,7 +1436,7 @@
         <a class="work-row" href="https://medium.com/@Wishnoff/why-starbursts-icehouse-is-a-bad-bet-9776ea277f02" target="_blank" rel="noopener">
           <span class="work-row-tag"><span class="stamp stamp-competitive">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
-              Competitive Positioning
+              Positioning
             </span></span>
           <span class="work-row-main">
             <span class="work-row-title">Icehouse message control</span>
@@ -1461,7 +1448,7 @@
         <a class="work-row" href="https://medium.com/@Wishnoff/modernize-cognos-analytics-with-kyligence-olap-technology-2e4dc8945492" target="_blank" rel="noopener">
           <span class="work-row-tag"><span class="stamp stamp-report">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-              Sales Enablement
+              Enablement
             </span></span>
           <span class="work-row-main">
             <span class="work-row-title">Cognos modernization guide</span>
@@ -1649,126 +1636,6 @@
       dd.addEventListener('mouseleave', closeMenu);
     })();
 
-    /* Work filter: multi-select by card tag.
-       Options are derived from the .stamp on each card, so new cards
-       (and new tag types) show up in the filter with no extra wiring. */
-    (function(){
-      var grid = document.getElementById('workList');
-      var select = document.getElementById('filterSelect');
-      var trigger = document.getElementById('filterTrigger');
-      var menu = document.getElementById('filterMenu');
-      var chipBox = document.getElementById('filterChips');
-      if(!grid || !select || !trigger || !menu || !chipBox) return;
-
-      var cards = Array.prototype.slice.call(grid.querySelectorAll('.work-row'));
-      var tags = [];      /* [{name, colorClass}] in first-appearance order */
-      var selected = [];  /* selected tag names */
-
-      cards.forEach(function(card){
-        var stamp = card.querySelector('.stamp');
-        if(!stamp) return;
-        var name = stamp.textContent.replace(/\s+/g, ' ').trim();
-        var colorClass = '';
-        Array.prototype.forEach.call(stamp.classList, function(c){
-          if(c !== 'stamp' && c.indexOf('stamp-') === 0) colorClass = c;
-        });
-        card.dataset.tag = name;
-        if(!tags.some(function(t){ return t.name === name; })){
-          tags.push({ name: name, colorClass: colorClass });
-        }
-      });
-
-      function colorFor(name){
-        var t = tags.filter(function(t){ return t.name === name; })[0];
-        return t ? t.colorClass : '';
-      }
-
-
-      function applyFilter(){
-        cards.forEach(function(card){
-          var show = selected.length === 0 || selected.indexOf(card.dataset.tag) !== -1;
-          card.classList.toggle('is-filtered-out', !show);
-        });
-      }
-
-      function renderChips(){
-        chipBox.innerHTML = '';
-        selected.forEach(function(name){
-          var chip = document.createElement('span');
-          chip.className = 'filter-chip ' + colorFor(name);
-          chip.appendChild(document.createTextNode(name));
-
-          var x = document.createElement('button');
-          x.type = 'button';
-          x.setAttribute('aria-label', 'Remove ' + name + ' filter');
-          x.innerHTML = '<svg viewBox="0 0 10 10" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l6 6M8 2l-6 6"></path></svg>';
-          x.addEventListener('click', function(){
-            setSelected(name, false);
-            trigger.focus();
-          });
-
-          chip.appendChild(x);
-          chipBox.appendChild(chip);
-        });
-      }
-
-      function setSelected(name, on){
-        var i = selected.indexOf(name);
-        if(on && i === -1) selected.push(name);
-        if(!on && i !== -1) selected.splice(i, 1);
-        var box = menu.querySelector('input[value="' + name.replace(/"/g, '\\"') + '"]');
-        if(box) box.checked = on;
-        renderChips();
-        applyFilter();
-      }
-
-      tags.forEach(function(t){
-        var li = document.createElement('li');
-        var label = document.createElement('label');
-        label.className = 'filter-option';
-
-        var box = document.createElement('input');
-        box.type = 'checkbox';
-        box.value = t.name;
-        box.addEventListener('change', function(){ setSelected(t.name, box.checked); });
-
-        var swatch = document.createElement('span');
-        swatch.className = 'filter-swatch ' + t.colorClass;
-
-        label.appendChild(box);
-        label.appendChild(swatch);
-        label.appendChild(document.createTextNode(t.name));
-        li.appendChild(label);
-        menu.appendChild(li);
-      });
-
-      function openMenu(){
-        select.classList.add('open');
-        menu.hidden = false;
-        trigger.setAttribute('aria-expanded', 'true');
-      }
-      function closeMenu(){
-        select.classList.remove('open');
-        menu.hidden = true;
-        trigger.setAttribute('aria-expanded', 'false');
-      }
-
-      trigger.addEventListener('click', function(){
-        if(select.classList.contains('open')) closeMenu(); else openMenu();
-      });
-      document.addEventListener('click', function(e){
-        if(!select.contains(e.target)) closeMenu();
-      });
-      document.addEventListener('keydown', function(e){
-        if(e.key === 'Escape' || e.key === 'Esc'){
-          if(select.classList.contains('open')){
-            closeMenu();
-            trigger.focus();
-          }
-        }
-      });
-
-    })();
 
     function openTab(url){
       var w = window.open(url, '_blank');
