@@ -1203,11 +1203,13 @@
     overflow: hidden;
     border: 1px solid rgba(0,0,0,0.06);
     box-shadow: 0 2px 4px rgba(0,0,0,0.16), 0 18px 36px rgba(0,0,0,0.16);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .hero:hover{
-    transform: translateY(-2px);
-    box-shadow: 0 3px 6px rgba(0,0,0,0.18), 0 24px 44px rgba(0,0,0,0.20);
+  .hero:hover,
+  .hero:focus-visible{
+    border-color: var(--accent-a);
+    box-shadow: 0 0 0 1px var(--accent-a), 0 2px 4px rgba(0,0,0,0.16), 0 18px 36px rgba(0,0,0,0.20);
+    outline: none;
   }
   .hero-thumb{
     display: block;
