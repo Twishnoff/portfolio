@@ -1185,6 +1185,71 @@
     font-size: 15px;
     line-height: 1.6;
   }
+  /* FAQ list + side box (writing samples → blog) */
+  .faq-layout{
+    display: grid;
+    grid-template-columns: minmax(0, 760px) 300px;
+    grid-template-areas:
+      "head ."
+      "list aside";
+    column-gap: 32px;
+    row-gap: 0;
+    align-items: start;
+  }
+  .faq-head{ grid-area: head; }
+  .faq-layout .faq-list{ grid-area: list; max-width: none; }
+  .faq-layout .faq-aside{ grid-area: aside; }
+  .faq-aside{
+    position: sticky;
+    top: 96px;
+    background: var(--paper);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-top: 3px solid var(--accent-a);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    padding: 24px 22px 26px;
+  }
+  .faq-aside .faq-aside-label{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-a);
+    margin: 0 0 10px;
+  }
+  .faq-aside h3{
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+    margin: 0 0 18px;
+  }
+  .faq-aside .faq-aside-link{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--nav-cta);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    transition: color 0.15s ease;
+  }
+  .faq-aside .faq-aside-link:hover{ color: var(--nav-cta-hover); }
+  .faq-aside .faq-aside-link svg{ width: 14px; height: 14px; flex: none; }
+  @media (max-width: 920px){
+    .faq-layout{
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "aside"
+        "head"
+        "list";
+    }
+    .faq-aside{ position: static; margin-bottom: 36px; } /* sits above the whole FAQ block */
+  }
 
   /* ===== Featured heroes + compact work list ===== */
   .hero-grid{
@@ -1525,8 +1590,11 @@
 
   <section class="faq-section" id="faq" aria-label="Frequently asked questions">
     <div class="wrap">
-      <p class="section-label">FAQ</p>
-      <h2 class="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-layout">
+      <div class="faq-head">
+        <p class="section-label">FAQ</p>
+        <h2 class="faq-heading">Frequently Asked Questions</h2>
+      </div>
       <div class="faq-list">
       <details class="faq-item">
         <summary>What does Tyler Wishnoff do?
@@ -1558,6 +1626,14 @@
         </summary>
         <p class="faq-answer">Email is the fastest way to reach him - see the mail icon in the footer below, but you can also message him on <a href="https://www.linkedin.com/in/wishnoff/" target="_blank" rel="noopener">LinkedIn</a>.</p>
       </details>
+      </div>
+      <aside class="faq-aside" aria-label="More writing samples">
+        <p class="faq-aside-label">Writing</p>
+        <h3>Want more writing samples?</h3>
+        <a class="faq-aside-link" href="https://medium.com/@Wishnoff" target="_blank" rel="noopener">Read my latest blog posts
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </aside>
       </div>
     </div>
   </section>
