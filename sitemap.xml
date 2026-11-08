@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://twishnoff.github.io/Portfolio/</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-11-07</lastmod>
   </url>
   <url>
     <loc>https://twishnoff.github.io/Portfolio/Growth</loc>
@@ -15,6 +15,10 @@
   <url>
     <loc>https://twishnoff.github.io/Portfolio/AI</loc>
     <lastmod>2026-09-03</lastmod>
+  </url>
+  <url>
+    <loc>https://twishnoff.github.io/Portfolio/GTM-Engineering</loc>
+    <lastmod>2026-11-07</lastmod>
   </url>
   <url>
     <loc>https://twishnoff.github.io/Portfolio/Privacy</loc>
